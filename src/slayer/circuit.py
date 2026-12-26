@@ -59,8 +59,8 @@ class Circuit:
         c, q = self.coil, self.q
         return np.array([
             self.vcc, self.rbias, c.lp + self.lead, c.ls, self.polarity * c.m, c.rp, c.rs, c.c_top + self.c_extra,
-            self.g_tube, self.cc, self.cb, self.ramp, q.is_, q.bf, q.br, 1 / q.vaf, 1 / q.ikf, q.rb, q.cje, q.cjc, q.vj, q.mj,
-            q.tf, q.tr, q.bvbe, q.bvcb,
+            self.g_tube, self.cc, self.cb, self.ramp, q.is_, q.bf, q.br, 1 / q.vaf, 1 / q.ikf, q.rb, q.cje, q.cjc,
+            q.vj, q.mj, q.tf, q.tr, q.bvbe, q.bvcb,
         ], float)
 
 

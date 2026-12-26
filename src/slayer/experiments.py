@@ -23,8 +23,7 @@ RANGES = {
 }
 NOMINAL = Circuit(vcc=5.0)
 GLOW = (0.165, 0.288)  # metres of tube that were lit, photo.glow_length() on the picture
-R_TO92, R_TO18 = 200.0, 350.0  # K/W junction to air, usual data sheet values of the two packages
-T_MAX = 150.0
+P_MAX = 0.625  # W, usual data sheet limit of a 2N2222 in a plastic case (TO-92) at 25 degrees without a heat sink
 
 
 def settle(c: Circuit, time: float = 60e-6, per_period: int = 400) -> dict[str, float]:
@@ -114,8 +113,7 @@ def heat() -> list[dict]:
     for v in (2, 3, 4, 5, 6, 9, 12):
         s = settle(NOMINAL.with_(vcc=float(v)))
         rows.append({"vcc": v, "volts": s["v"], "supply_W": s["supply"], "transistor_W": s["transistor"],
-                     "amperes": s["supply"] / v, "junction_TO92": 25 + R_TO92 * s["transistor"],
-                     "junction_TO18": 25 + R_TO18 * s["transistor"]})
+                     "amperes": s["supply"] / v, "times_the_limit": s["transistor"] / P_MAX})
     return rows
 
 

@@ -1,4 +1,4 @@
-"""Model in phase values: resistance, inductance, back voltage, two transistors on at a time, diodes for the third phase."""
+"""Model in phase values: resistance, inductance, back voltage, two transistors on at a time, a diode for the third."""
 
 from __future__ import annotations
 
@@ -14,7 +14,7 @@ MINUS = np.array([1, 2, 2, 0, 0, 1])
 
 @dataclass(frozen=True)
 class Motor:
-    """All values are assumptions for a motor of this size. Ours was never measured."""
+    """All values are assumptions for a motor of this size, there are no data of ours."""
 
     r: float = 1.5  # ohm per phase
     l: float = 150e-6  # noqa: E741  henry per phase

@@ -1,0 +1,250 @@
+{
+ "geometry": {
+  "inductance_mH": {
+   "current sheet": 0.9865,
+   "Wheeler": 0.9809,
+   "sum over turns": 0.9802
+  },
+  "capacitance_pF": {
+   "Medhurst": 2.512,
+   "field, sine": 2.787,
+   "field, line": 2.065
+  },
+  "resonance_MHz": 3.197,
+  "coupling": 0.2535,
+  "q": 329.9,
+  "wire_mm": 0.3375,
+  "wire_m": 40.21
+ },
+ "start": {
+  "as built": {
+   "growth_per_us": 5.019,
+   "f_MHz": 3.405,
+   "volts": 4371.0
+  },
+  "primary the other way round": {
+   "growth_per_us": -3.757,
+   "f_MHz": 2.546,
+   "volts": 2.646e-13
+  },
+  "without the resistor": {
+   "growth_per_us": -0.03425,
+   "f_MHz": 3.297,
+   "volts": 0.1237
+  },
+  "resistor 220 kOhm": {
+   "growth_per_us": 3.469,
+   "f_MHz": 3.301,
+   "volts": 4363.0
+  },
+  "time_to_90_percent_us": 16.57
+ },
+ "tube": {
+  "lit_mm": [
+   165.0,
+   288.0
+  ],
+  "field_V_per_m": [
+   891.8,
+   2672.0
+  ],
+  "threshold_V_per_m": 1544.0,
+  "reach_mm": {
+   "1": 219.5,
+   "2": 153.0,
+   "3": 122.5,
+   "5": 91.0,
+   "10": 59.0
+  }
+ },
+ "ball": [
+  {
+   "diameter_mm": 0.0,
+   "extra_pF": 0.0,
+   "f_MHz": 3.231,
+   "volts": 4371.0,
+   "supply_W": 3.453,
+   "reach_mm": [
+    288.0,
+    165.5
+   ],
+   "strongest_field_kV_per_mm": 0.3057
+  },
+  {
+   "diameter_mm": 20.0,
+   "extra_pF": 0.1917,
+   "f_MHz": 3.114,
+   "volts": 4338.0,
+   "supply_W": 3.431,
+   "reach_mm": [
+    283.5,
+    157.5
+   ],
+   "strongest_field_kV_per_mm": 0.2914
+  },
+  {
+   "diameter_mm": 40.0,
+   "extra_pF": 0.8448,
+   "f_MHz": 2.796,
+   "volts": 4435.0,
+   "supply_W": 3.9,
+   "reach_mm": [
+    317.5,
+    176.0
+   ],
+   "strongest_field_kV_per_mm": 0.198
+  },
+  {
+   "diameter_mm": 60.0,
+   "extra_pF": 1.798,
+   "f_MHz": 2.469,
+   "volts": 4465.0,
+   "supply_W": 4.532,
+   "reach_mm": [
+    363.0,
+    199.0
+   ],
+   "strongest_field_kV_per_mm": 0.1539
+  },
+  {
+   "diameter_mm": 80.0,
+   "extra_pF": 2.904,
+   "f_MHz": 2.204,
+   "volts": 4405.0,
+   "supply_W": 5.008,
+   "reach_mm": [
+    411.5,
+    220.0
+   ],
+   "strongest_field_kV_per_mm": 0.1195
+  }
+ ],
+ "heat": [
+  {
+   "vcc": 2,
+   "volts": 2145.0,
+   "supply_W": 0.7406,
+   "transistor_W": 0.3272,
+   "amperes": 0.3703,
+   "times_the_limit": 0.5235
+  },
+  {
+   "vcc": 3,
+   "volts": 3221.0,
+   "supply_W": 1.617,
+   "transistor_W": 0.8279,
+   "amperes": 0.5391,
+   "times_the_limit": 1.325
+  },
+  {
+   "vcc": 4,
+   "volts": 3823.0,
+   "supply_W": 2.451,
+   "transistor_W": 1.308,
+   "amperes": 0.6128,
+   "times_the_limit": 2.093
+  },
+  {
+   "vcc": 5,
+   "volts": 4371.0,
+   "supply_W": 3.453,
+   "transistor_W": 1.886,
+   "amperes": 0.6907,
+   "times_the_limit": 3.017
+  },
+  {
+   "vcc": 6,
+   "volts": 5024.0,
+   "supply_W": 4.706,
+   "transistor_W": 2.734,
+   "amperes": 0.7844,
+   "times_the_limit": 4.375
+  },
+  {
+   "vcc": 9,
+   "volts": 7287.0,
+   "supply_W": 9.818,
+   "transistor_W": 3.33,
+   "amperes": 1.091,
+   "times_the_limit": 5.329
+  },
+  {
+   "vcc": 12,
+   "volts": 9598.0,
+   "supply_W": 19.0,
+   "transistor_W": 10.16,
+   "amperes": 1.583,
+   "times_the_limit": 16.25
+  }
+ ],
+ "spread": {
+  "inductance_mH": [
+   0.5879,
+   1.025,
+   1.589
+  ],
+  "capacitance_pF": [
+   2.07,
+   2.493,
+   2.945
+  ],
+  "f_MHz": [
+   2.57,
+   3.153,
+   4.209
+  ],
+  "kilovolts": [
+   2.634,
+   4.002,
+   5.864
+  ],
+  "transistor_W": [
+   0.8933,
+   1.62,
+   3.262
+  ],
+  "growth_per_us": [
+   3.286,
+   5.711,
+   8.303
+  ],
+  "started": 150,
+  "coils": 150
+ },
+ "motor": {
+  "assumed": {
+   "r": 1.5,
+   "l": 0.00015,
+   "ke": 0.004,
+   "pairs": 2,
+   "j": 2e-06,
+   "friction": 0.0002,
+   "viscous": 5e-07,
+   "vdc": 5.0,
+   "vdiode": 0.7,
+   "flat": 120.0
+  },
+  "rpm_free": 5720.0,
+  "rpm_1_mNm": 5263.0,
+  "start_current_A": 1.656,
+  "time_to_90_percent_s": 0.2153,
+  "ripple_free": 0.5284,
+  "ripple_1_mNm": 0.3998,
+  "energy_J": {
+   "supply": 0.9117,
+   "copper": 0.4096,
+   "shaft": 0.5024
+  }
+ },
+ "spice": {
+  "first_8us_rms_percent": 0.2429,
+  "volts": {
+   "own": 4372.0,
+   "ngspice": 4371.0
+  },
+  "f_MHz": {
+   "own": 3.231,
+   "ngspice": 3.231
+  }
+ }
+}
