@@ -19,7 +19,7 @@ def test_three_ways_to_the_inductance():
 
 def test_far_loops_are_dipoles():
     a, z = 0.01, 1.0
-    assert c.mutual_loops(a, a, z) == pytest.approx(c.MU0 * np.pi * a**4 / (2 * z**3), rel=1e-3)
+    assert c.mutual_loops(a, a, z) == pytest.approx(c.MU0 * np.pi * a**4 / (2 * z**3), rel=1e-3, abs=0)
 
 
 def test_inductance_scales():
@@ -28,8 +28,8 @@ def test_inductance_scales():
 
 
 def test_medhurst():
-    assert c.medhurst(0.01, 0.01) == pytest.approx(0.46e-12)
-    assert c.medhurst(0.1, 0.5) == pytest.approx(8.1e-12)
+    assert c.medhurst(0.01, 0.01) == pytest.approx(0.46e-12, rel=1e-6, abs=0)
+    assert c.medhurst(0.1, 0.5) == pytest.approx(8.1e-12, rel=1e-6, abs=0)
 
 
 def test_resistance_without_skin_effect():

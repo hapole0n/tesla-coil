@@ -109,7 +109,7 @@ The package `bldc` simulates a motor of this kind with six step commutation. All
 | the motor, 2025 | fell apart in a backpack | the wire went into the coil |
 | the coil, 2025 | no record of dimensions, voltages or waveforms | ranges from the photos, 150 simulated coils |
 | ball on top | the first version added the capacitance of a free ball, 4.5 pF for 8 cm. The winding shades it | the field map gives 2.9 pF |
-| transistor model | without the breakdown of collector and base it went to 222 V in a run with 9 V | both junctions break down, the collector stays at 76 V |
+| transistor model | without the breakdown of collector and base the collector went to 222 V in a run with 9 V | both junctions break down, the collector stays at 76 V |
 | Newton's method | the limit for one step was too small after switching and the solver gave up | the limit begins at the knee of the junction, Jacobians are tested against differences |
 | film of the motor | the magnets were drawn 45 degrees off, exactly where the torque is zero | angle derived from the back voltage |
 

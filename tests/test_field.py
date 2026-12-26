@@ -21,7 +21,7 @@ def test_medhurst_lies_between_two_profiles(f):
 def test_ball_alone():
     """A ball on a very small coil has the capacitance of a sphere, plus a little for the earthed walls."""
     x = solve(Coil(d=0.004, length=0.02, top=0.03), base=0.35)
-    assert x.capacitance == pytest.approx(4 * np.pi * epsilon_0 * 0.03, rel=0.12)
+    assert x.capacitance == pytest.approx(4 * np.pi * epsilon_0 * 0.03, rel=0.12, abs=0)
 
 
 def ring_potential(a, r, z):
@@ -42,7 +42,7 @@ def test_charged_rings(profile):
     dz = z[:, None] - z[None, :]
     dz[np.diag_indices(n)] = w / 4  # a flat band acts like a round wire with a quarter of its width as radius
     charge = np.linalg.solve(ring_potential(a, a, dz) - ring_potential(a, a, z[:, None] + z[None, :]), v)
-    assert x.capacitance == pytest.approx(charge @ v, rel=0.02)
+    assert x.capacitance == pytest.approx(charge @ v, rel=0.02, abs=0)
     for d in (0.05, 0.10, 0.165):  # on the axis, further away the earthed walls of the grid are felt
         h = x.top + d
 
