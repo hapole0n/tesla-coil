@@ -177,6 +177,18 @@
    "times_the_limit": 16.25
   }
  ],
+ "breakdown": {
+  "collector_V_at_9_V": {
+   "as calculated": 76.19,
+   "without collector and base": 222.1,
+   "without both": 138.5
+  },
+  "share_of_heat_above_70_V": 0.565,
+  "breakdown_at_40_V": {
+   "volts": 3940.0,
+   "transistor_W": 1.7
+  }
+ },
  "spread": {
   "inductance_mH": [
    0.5879,

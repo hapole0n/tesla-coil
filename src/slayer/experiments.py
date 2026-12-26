@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from dataclasses import replace
+
 import numpy as np
 
 from bldc import Motor, run, torque_ripple
@@ -117,6 +119,26 @@ def heat() -> list[dict]:
     return rows
 
 
+def breakdown() -> dict:
+    """What the breakdown of the junctions does: highest collector voltage, share of the heat, a weaker transistor."""
+    def collector(vcc: float, **k) -> float:
+        r = simulate(NOMINAL.with_(vcc=vcc, q=replace(NOMINAL.q, **k)), 60e-6, 400, every=1)
+        return float(r.vc.max())
+
+    r = simulate(NOMINAL, 60e-6, 400, every=1)
+    end = r.last(12e-6)
+    heat, high = r.heat[end], r.vc[end] > 70
+    weak = settle(NOMINAL.with_(q=replace(NOMINAL.q, bvcb=40.0)))
+    return {
+        "collector_V_at_9_V": {
+            "as calculated": collector(9.0), "without collector and base": collector(9.0, bvcb=1e4),
+            "without both": collector(9.0, bvcb=1e4, bvbe=1e4),
+        },
+        "share_of_heat_above_70_V": float(heat[high].sum() / heat.sum()),
+        "breakdown_at_40_V": {"volts": weak["v"], "transistor_W": weak["transistor"]},
+    }
+
+
 def spread(n: int = 150, seed: int = 2025) -> dict:
     """The same calculation for n coils with dimensions drawn from the ranges. 5, 50 and 95 percent of the results."""
     rng = np.random.default_rng(seed)
@@ -152,7 +174,8 @@ def motor() -> dict:
     }
 
 
-ALL = {"geometry": geometry, "start": start, "tube": tube, "ball": ball, "heat": heat, "spread": spread, "motor": motor}
+ALL = {"geometry": geometry, "start": start, "tube": tube, "ball": ball, "heat": heat, "breakdown": breakdown,
+       "spread": spread, "motor": motor}
 
 
 def rounded(x):
