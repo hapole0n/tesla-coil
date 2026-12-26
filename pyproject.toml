@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "slayer"
+version = "1.0.0"
+description = "Simulation of a miniature Tesla coil with one transistor (slayer exciter) and of a small brushless motor"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+authors = [{ name = "Oleh Kropyva", email = "mail@kropyva.com" }]
+dependencies = ["numpy>=1.26", "scipy>=1.12", "numba>=0.60"]
+
+[project.optional-dependencies]
+plots = ["matplotlib>=3.8", "pillow>=10"]
+test = ["pytest>=8", "ruff>=0.6"]
+
+[project.scripts]
+slayer = "slayer.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+extend-exclude = ["tools/style", "notebooks"]
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM", "RUF"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
