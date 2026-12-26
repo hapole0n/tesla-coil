@@ -12,7 +12,7 @@ In June 2025 four of us at a student club wound a miniature Tesla coil: about 40
 
 This repository calculates what happened in that circuit. With a supply of 5 V a simulated coil from the middle of the possible dimensions starts by itself, reaches 90 % of its voltage in 17 us and then swings at 3.2 MHz with 4.4 kV at the top.
 
-**What is known and what is not.** Known: the number of turns, the transistor, the resistor. I have no record of the dimensions, the turns of the primary and the supply voltage. I estimated the dimensions from two photos (diameter 25 to 40 mm, length 110 to 190 mm), assumed 2 to 5 turns of the primary and a supply of 4 to 6 V, and calculated 150 coils spread over all these ranges. All of them start. Nine of ten land between these values:
+**What is known and what is not.** Known: the number of turns, the transistor, the resistor. I have no record of the dimensions, the turns of the primary and the supply voltage. The dimensions are estimated from two photos (diameter 25 to 40 mm, length 110 to 190 mm), 2 to 5 turns of the primary and a supply of 4 to 6 V are assumed. The simulation ran for 150 coils spread over all these ranges. All of them start. Nine of ten land between these values:
 
 | Simulated, 5 to 95 % of the coils | Lowest | Middle | Highest |
 |---|---:|---:|---:|
@@ -30,7 +30,7 @@ Three of the four of us with two coils, the circuit on a breadboard and the lamp
 
 The resistor lets a small current into the base, so the transistor conducts a little. Any disturbance makes the secondary swing. The lower end of the secondary is connected to the base, so its own current switches the transistor, and the transistor pushes the primary at the right moment.
 
-I linearised the circuit around its resting point and looked at how fast a small disturbance grows:
+The table shows how fast a small disturbance grows when the circuit is linearised around its resting point:
 
 | Circuit | Growth per us | Result of the full simulation |
 |---|---:|---|
@@ -45,7 +45,7 @@ So the value of the resistor hardly matters, but without it nothing happens. If 
 
 ![The photo turned so that the tube lies flat, the brightness along it and the calculated field](docs/assets/glow.png)
 
-The photo contains one measurement. The tube touches the top of the coil and only the nearer part of it glows. I read the brightness along its axis: the light ends after 38 to 49 % of the length. Tubes 26 mm thick are sold in lengths of 438 and 590 mm, and I do not know which one this is, so the lit part is 17 to 29 cm long.
+The photo contains one measurement. The tube touches the top of the coil and only the nearer part of it glows. Read along its axis, the light ends after 38 to 49 % of the length. Tubes 26 mm thick are sold in lengths of 438 and 590 mm, and I do not know which one this is, so the lit part is 17 to 29 cm long. In the photo a second hand is at the tube just before the place where the light ends. A body carries current to earth at this frequency, so the hand may have shortened or shifted the light. I cannot separate the two effects.
 
 At that distance the calculated field without a tube is 0.9 to 2.7 kV/m. The films use the value in the middle, 1.5 kV/m, as the limit of the light (the gold line). A dark tube probably needs a stronger field to start than a lit one to go on. I have no value for that. If it needs three times more, the tube has to come within 12 cm of the coil, if ten times more, within 6 cm.
 
@@ -63,19 +63,19 @@ Tesla coils usually carry a metal ball or ring. Ours had none. In the simulation
 | strongest field at the metal | 0.31 kV/mm | 0.20 kV/mm | 0.12 kV/mm |
 | power from the supply | 3.5 W | 3.9 W | 5.0 W |
 
-A larger piece of metal at the same voltage has a field that falls more slowly. With a ball of 8 cm the light would have reached 33 to 43 % further.
+A larger piece of metal at the same voltage has a field that falls more slowly. If the field alone decided where the light ends, a ball of 8 cm would move that place 33 to 43 % further away.
 
 ## How hot the transistor gets
 
 ![Voltage at the top and heat in the transistor for supplies from 2 to 12 V](docs/assets/heat.png)
 
-At 5 V the model puts 1.9 W into the transistor. A 2N2222 in a plastic case without a heat sink may take 0.625 W, so it can only run for short moments. At 2 V it gets 0.33 W and stays within the limit, with 2.1 kV at the top. When the transistor switches off, the energy left in the primary drives the collector to 76 V. The data sheet guarantees 40 V, so the real transistor may break down earlier.
+At 5 V the model puts 1.9 W into the transistor. A 2N2222 in a plastic case without a heat sink may take 0.625 W, so it can only run for short moments. At 2 V it gets 0.33 W and stays within the limit, with 2.1 kV at the top. When the transistor switches off, the energy left in the primary drives the collector to 76 V. There the junction of collector and base breaks down, and 56 % of the heat arises while the collector is above 70 V. Data sheets guarantee 30 V for the 2N2222 and 40 V for the 2N2222A (collector to emitter, base open), so the real transistor may break down earlier. With a breakdown at 40 V in place of 75 V the model still gives 3.9 kV and 1.7 W.
 
 ## Is the integrator right
 
 ![The same circuit calculated by this program and by ngspice, the curves lie on each other](docs/assets/ngspice.png)
 
-I wrote the transistor model (Gummel-Poon, with charges and with the breakdown of both junctions) and the integrator (TR-BDF2 with Newton's method, 400 steps per period, compiled with numba). ngspice calculates the same circuit independently. In the first 8 us the voltages at the top differ by 0.24 % of the peak (root mean square). After 30 us the amplitudes are 4372 and 4371 V and the frequencies 3.231 and 3.231 MHz. `slayer spice` repeats the comparison.
+The transistor model (Gummel-Poon, with charges and with the breakdown of both junctions) and the integrator (TR-BDF2 with Newton's method, 400 steps per period, compiled with numba) are part of this repository. ngspice calculates the same circuit independently. In the first 8 us the voltages at the top differ by 0.24 % of the peak (root mean square). After 30 us the amplitudes are 4372 and 4371 V and the frequencies 3.231 and 3.231 MHz. `slayer spice` repeats the comparison.
 
 This checks the solution of the equations. It does not check whether our coil had these dimensions.
 
@@ -108,8 +108,8 @@ The package `bldc` simulates a motor of this kind with six step commutation. All
 |---|---|---|
 | the motor, 2025 | fell apart in a backpack | the wire went into the coil |
 | the coil, 2025 | no record of dimensions, voltages or waveforms | ranges from the photos, 150 simulated coils |
-| ball on top | I added the capacitance of a free ball, 4.5 pF for 8 cm. The winding shades it | the field map gives 2.9 pF |
-| transistor model | without breakdown the collector went to 88 V in a run with 9 V, more than the junction can hold | both junctions break down, the collector stays at 76 V |
+| ball on top | the first version added the capacitance of a free ball, 4.5 pF for 8 cm. The winding shades it | the field map gives 2.9 pF |
+| transistor model | without the breakdown of collector and base it went to 222 V in a run with 9 V | both junctions break down, the collector stays at 76 V |
 | Newton's method | the limit for one step was too small after switching and the solver gave up | the limit begins at the knee of the junction, Jacobians are tested against differences |
 | film of the motor | the magnets were drawn 45 degrees off, exactly where the torque is zero | angle derived from the back voltage |
 
@@ -141,7 +141,7 @@ print(run.frequency(end), run.peak(end), run.power(end))
 ```text
 src/slayer   coil (formulas), circuit (transistor, integrator), field (map), photo, spice, experiments, cli
 src/bldc     six step motor
-tests        34 tests: tables, energy balance, eigenvalues, Jacobians, ngspice, field of a sphere, photo, motor
+tests        36 tests: tables, energy balance, eigenvalues, Jacobians, ngspice, field of a sphere and of rings, photo, motor
 data         one run of ngspice, for the chart
 docs/diary   photos of 2025 and a build note
 tools        films and charts
@@ -155,7 +155,7 @@ We used a supply of a few volts and nothing here belongs on the mains. The volta
 
 - The model of the coil has one resonance. A real winding has more, and people and tables nearby shift them.
 - The parameters of the transistor are typical rounded values for a 2N2222. The data sheets allow 0.6 to 1 A, depending on the maker, and the model goes to almost 2 A. There it is an extrapolation.
-- The lit tube and the hand that holds it do not load the coil in the model. A glowing gas also conducts and changes the field, so 1.5 kV/m describes the end of the light in our photo and is no constant of the lamp.
+- The lit tube and the two hands at it are not in the model. A glowing gas also conducts and changes the field, so 1.5 kV/m describes the end of the light in our photo and is no constant of the lamp.
 - The field map has no wires, no breadboard and no people, only the coil above an earthed floor.
 
 ## About

@@ -12,7 +12,7 @@ W czerwcu 2025 nawinęliśmy w cztery osoby, w kole studenckim, miniaturową cew
 
 To repozytorium oblicza, co się działo w tym układzie. Przy zasilaniu 5 V symulowana cewka o wymiarach ze środka możliwego zakresu wzbudza się sama, po 17 us osiąga 90 % napięcia, a potem drga z częstotliwością 3,2 MHz i ma na górnym końcu 4,4 kV.
 
-**Co wiadomo, a czego nie.** Znane są liczba zwojów, tranzystor i rezystor. Nie mam zapisanych wymiarów, liczby zwojów uzwojenia pierwotnego ani napięcia zasilania. Wymiary oszacowałem z dwóch zdjęć (średnica od 25 do 40 mm, długość od 110 do 190 mm), dla uzwojenia pierwotnego przyjąłem od 2 do 5 zwojów, dla zasilania od 4 do 6 V, i obliczyłem 150 cewek rozrzuconych po całych tych zakresach. Wzbudzają się wszystkie. Dziewięć na dziesięć mieści się w tych granicach:
+**Co wiadomo, a czego nie.** Znane są liczba zwojów, tranzystor i rezystor. Nie mam zapisanych wymiarów, liczby zwojów uzwojenia pierwotnego ani napięcia zasilania. Wymiary są oszacowane z dwóch zdjęć (średnica od 25 do 40 mm, długość od 110 do 190 mm), a dla uzwojenia pierwotnego założone jest od 2 do 5 zwojów, dla zasilania od 4 do 6 V. Symulacja objęła 150 cewek rozrzuconych po całych tych zakresach. Wzbudzają się wszystkie. Dziewięć na dziesięć mieści się w tych granicach:
 
 | Symulacja, od 5 do 95 % cewek | Najmniej | Środek | Najwięcej |
 |---|---:|---:|---:|
@@ -30,7 +30,7 @@ Trzech z naszej czwórki z dwiema cewkami, układem na płytce stykowej i lampam
 
 Przez rezystor płynie mały prąd do bazy, więc tranzystor trochę przewodzi. Każde zakłócenie rozkołysze uzwojenie wtórne. Jego dolny koniec jest połączony z bazą, dlatego prąd tego uzwojenia sam przełącza tranzystor, a tranzystor w odpowiednim momencie zasila uzwojenie pierwotne.
 
-Zlinearyzowałem układ wokół punktu pracy i sprawdziłem, jak szybko rośnie małe zakłócenie:
+Tabela pokazuje, jak szybko rośnie małe zakłócenie, gdy układ jest zlinearyzowany wokół punktu pracy:
 
 | Układ | Wzrost na us | Wynik pełnej symulacji |
 |---|---:|---|
@@ -45,7 +45,7 @@ Wartość rezystora ma więc małe znaczenie, ale bez niego układ nie rusza. Je
 
 ![Zdjęcie obrócone tak, że świetlówka leży poziomo, jasność wzdłuż niej i obliczone pole](docs/assets/glow.png)
 
-Jeden pomiar da się odczytać ze zdjęcia. Świetlówka dotyka góry cewki i świeci tylko jej bliższa część. Odczytałem jasność wzdłuż osi: światło kończy się po 38 do 49 % długości. Świetlówki o średnicy 26 mm sprzedaje się w długościach 438 i 590 mm, a nie wiem, którą mieliśmy, więc świecąca część ma od 17 do 29 cm.
+Jeden pomiar da się odczytać ze zdjęcia. Świetlówka dotyka góry cewki i świeci tylko jej bliższa część. Jasność odczytana wzdłuż osi pokazuje, że światło kończy się po 38 do 49 % długości. Świetlówki o średnicy 26 mm sprzedaje się w długościach 438 i 590 mm, a nie wiem, którą mieliśmy, więc świecąca część ma od 17 do 29 cm. Na zdjęciu druga dłoń jest przy świetlówce tuż przed miejscem, w którym kończy się światło. Przy tej częstotliwości ciało odprowadza prąd do ziemi, więc dłoń mogła skrócić albo przesunąć świecącą część. Nie umiem rozdzielić tych dwóch wpływów.
 
 W tej odległości obliczone pole bez świetlówki wynosi od 0,9 do 2,7 kV/m. W filmach granicą światła jest wartość środkowa, 1,5 kV/m (złota linia). Zgaszona świetlówka potrzebuje prawdopodobnie silniejszego pola, żeby się zapalić, niż zapalona, żeby świecić dalej. Tej wartości nie znam. Jeśli pole musi być trzy razy silniejsze, świetlówkę trzeba zbliżyć na 12 cm, a jeśli dziesięć razy, na 6 cm.
 
@@ -63,19 +63,19 @@ Cewki Tesli mają zwykle na górze metalową kulę albo pierścień. Nasza nie m
 | najsilniejsze pole przy metalu | 0,31 kV/mm | 0,20 kV/mm | 0,12 kV/mm |
 | moc z zasilacza | 3,5 W | 3,9 W | 5,0 W |
 
-Przy tym samym napięciu pole wokół większego kawałka metalu maleje wolniej. Z kulą 8 cm światło sięgnęłoby o 33 do 43 % dalej.
+Przy tym samym napięciu pole wokół większego kawałka metalu maleje wolniej. Gdyby o końcu światła decydowało samo pole, kula 8 cm przesunęłaby to miejsce o 33 do 43 % dalej.
 
 ## Jak mocno grzeje się tranzystor
 
 ![Napięcie na górnym końcu i ciepło w tranzystorze dla zasilania od 2 do 12 V](docs/assets/heat.png)
 
-Przy 5 V w tranzystorze wydziela się według modelu 1,9 W. 2N2222 w plastikowej obudowie bez radiatora może oddawać 0,625 W, więc może pracować tylko przez krótkie chwile. Przy 2 V wydziela się 0,33 W, czyli mniej niż wynosi granica, a na górze jest 2,1 kV. Gdy tranzystor się wyłącza, energia pozostała w uzwojeniu pierwotnym podnosi napięcie kolektora do 76 V. Karta katalogowa gwarantuje 40 V, więc prawdziwy tranzystor może się przebić wcześniej.
+Przy 5 V w tranzystorze wydziela się według modelu 1,9 W. 2N2222 w plastikowej obudowie bez radiatora może oddawać 0,625 W, więc może pracować tylko przez krótkie chwile. Przy 2 V wydziela się 0,33 W, czyli mniej niż wynosi granica, a na górze jest 2,1 kV. Gdy tranzystor się wyłącza, energia pozostała w uzwojeniu pierwotnym podnosi napięcie kolektora do 76 V. Złącze kolektor-baza się wtedy przebija i 56 % ciepła powstaje, gdy na kolektorze jest ponad 70 V. Karty katalogowe gwarantują 30 V dla 2N2222 i 40 V dla 2N2222A (kolektor-emiter, baza rozwarta), więc prawdziwy tranzystor może się przebić wcześniej. Przy przebiciu od 40 V zamiast 75 V model nadal daje 3,9 kV i 1,7 W.
 
 ## Czy obliczenia się zgadzają
 
 ![Ten sam układ obliczony tym programem i w ngspice, krzywe leżą na sobie](docs/assets/ngspice.png)
 
-Napisałem model tranzystora (Gummel-Poon, z ładunkami i przebiciem obu złącz) oraz całkowanie równań (TR-BDF2 z metodą Newtona, 400 kroków na okres, skompilowane przez numba). ngspice liczy ten sam układ niezależnie. Przez pierwsze 8 us napięcia na górnym końcu różnią się o 0,24 % wartości szczytowej (średnia kwadratowa). Po 30 us amplitudy wynoszą 4372 i 4371 V, a częstotliwości 3,231 i 3,231 MHz. Porównanie powtarza polecenie `slayer spice`.
+Model tranzystora (Gummel-Poon, z ładunkami i przebiciem obu złącz) i całkowanie równań (TR-BDF2 z metodą Newtona, 400 kroków na okres, skompilowane przez numba) są częścią tego repozytorium. ngspice liczy ten sam układ niezależnie. Przez pierwsze 8 us napięcia na górnym końcu różnią się o 0,24 % wartości szczytowej (średnia kwadratowa). Po 30 us amplitudy wynoszą 4372 i 4371 V, a częstotliwości 3,231 i 3,231 MHz. Porównanie powtarza polecenie `slayer spice`.
 
 W ten sposób sprawdzone jest rozwiązanie równań. Nie wynika z tego, że nasza cewka miała takie wymiary.
 
@@ -108,8 +108,8 @@ Pakiet `bldc` symuluje silnik tego rodzaju z komutacją sześciokrokową. Wszyst
 |---|---|---|
 | silnik, 2025 | rozpadł się w plecaku | drut trafił do cewki |
 | cewka, 2025 | brak zapisanych wymiarów, napięć i przebiegów | zakresy ze zdjęć, 150 symulowanych cewek |
-| kula na górze | dodałem pojemność wolnej kuli, 4,5 pF dla 8 cm, a uzwojenie ją zasłania | mapa pola daje 2,9 pF |
-| model tranzystora | bez przebicia kolektor dochodził do 88 V przy zasilaniu 9 V, więcej niż wytrzymuje złącze | oba złącza się przebijają, na kolektorze jest najwyżej 76 V |
+| kula na górze | pierwsza wersja dodawała pojemność wolnej kuli, 4,5 pF dla 8 cm, a uzwojenie ją zasłania | mapa pola daje 2,9 pF |
+| model tranzystora | bez przebicia złącza kolektor-baza kolektor dochodził do 222 V przy zasilaniu 9 V | oba złącza się przebijają, na kolektorze jest najwyżej 76 V |
 | metoda Newtona | ograniczenie kroku było po przełączeniu za małe i obliczenia się zatrzymywały | ograniczenie działa od kolana charakterystyki, pochodne sprawdza test |
 | film z silnikiem | magnesy były narysowane o 45 stopni za daleko, dokładnie tam, gdzie moment jest zerowy | kąt wynika z napięcia indukowanego |
 
@@ -141,7 +141,7 @@ print(run.frequency(end), run.peak(end), run.power(end))
 ```text
 src/slayer   coil (wzory), circuit (tranzystor, całkowanie), field (mapa), photo, spice, experiments, cli
 src/bldc     silnik sześciokrokowy
-tests        34 testy: tabele, bilans energii, wartości własne, pochodne, ngspice, pole kuli, zdjęcie, silnik
+tests        36 testów: tabele, bilans energii, wartości własne, pochodne, ngspice, pole kuli i pierścieni, zdjęcie, silnik
 data         jedno obliczenie z ngspice, do wykresu
 docs/diary   zdjęcia z 2025 roku i notatka z budowy
 tools        filmy i wykresy
@@ -155,7 +155,7 @@ Zasilaliśmy układ napięciem kilku woltów i nic z tego projektu nie nadaje si
 
 - Model cewki ma jeden rezonans. Prawdziwe uzwojenie ma ich więcej, a ludzie i stoły w pobliżu je przesuwają.
 - Parametry tranzystora to typowe, zaokrąglone wartości dla 2N2222. Karty katalogowe dopuszczają od 0,6 do 1 A, zależnie od producenta, a model dochodzi prawie do 2 A. W tym zakresie jest ekstrapolacją.
-- Zapalona świetlówka i trzymająca ją ręka nie obciążają cewki w modelu. Świecący gaz przewodzi i zmienia pole, więc 1,5 kV/m opisuje koniec światła na naszym zdjęciu i nie jest stałą lampy.
+- Zapalonej świetlówki i dwóch dłoni przy niej nie ma w modelu. Świecący gaz przewodzi i zmienia pole, więc 1,5 kV/m opisuje koniec światła na naszym zdjęciu i nie jest stałą lampy.
 - W mapie pola nie ma przewodów, płytki ani ludzi, jest tylko cewka nad uziemioną podłogą.
 
 ## O projekcie
