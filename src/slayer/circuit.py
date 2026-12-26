@@ -50,7 +50,7 @@ class Circuit:
     cb: float = 5e-12  # and at the base
     ramp: float = 1e-6  # the supply rises in this time
     g_tube: float = 0.0  # conductance of a lit tube at the top
-    c_tube: float = 0.0
+    c_extra: float = 0.0  # capacitance that a ball, a tube or a hand adds at the top
 
     def with_(self, **k) -> Circuit:
         return replace(self, **k)
@@ -58,8 +58,8 @@ class Circuit:
     def params(self) -> np.ndarray:
         c, q = self.coil, self.q
         return np.array([
-            self.vcc, self.rbias, c.lp + self.lead, c.ls, self.polarity * c.m, c.rp, c.rs, c.c_top + self.c_tube, self.g_tube,
-            self.cc, self.cb, self.ramp, q.is_, q.bf, q.br, 1 / q.vaf, 1 / q.ikf, q.rb, q.cje, q.cjc, q.vj, q.mj,
+            self.vcc, self.rbias, c.lp + self.lead, c.ls, self.polarity * c.m, c.rp, c.rs, c.c_top + self.c_extra,
+            self.g_tube, self.cc, self.cb, self.ramp, q.is_, q.bf, q.br, 1 / q.vaf, 1 / q.ikf, q.rb, q.cje, q.cjc, q.vj, q.mj,
             q.tf, q.tr, q.bvbe, q.bvcb,
         ], float)
 
@@ -90,7 +90,8 @@ def _depletion(c0, vj, m, v):
 @njit(cache=True, error_model="numpy")
 def system(x, vs, p, f, q, g, c):
     """Fills f, q and their Jacobians g, c. Returns the heat in the transistor."""
-    vcc_, rbias, lp, ls, m, rp, rs, ct, gt, cc, cb, _, is_, bf, br, ivaf, iikf, rb, cje, cjc, vj, mj, tf, tr, bvbe, bvcb = p
+    _, rbias, lp, ls, m, rp, rs, ct, gt, cc, cb, _ = p[:12]
+    is_, bf, br, ivaf, iikf, rb, cje, cjc, vj, mj, tf, tr, bvbe, bvcb = p[12:]
     vc, vb, vi, vt, ip, i2 = x
     g[:] = 0.0
     c[:] = 0.0
@@ -188,7 +189,7 @@ def _solve(a, b):
 def _newton(x, rhs, w, vs, p, f, q, g, c, a, r):
     """Solves q(x) + w f(x) = rhs, starting from x. Returns the heat, or -1e9 if it did not converge."""
     for _ in range(200):
-        heat = system(x, vs, p, f, q, g, c)
+        system(x, vs, p, f, q, g, c)
         for i in range(6):
             r[i] = rhs[i] - q[i] - w * f[i]
             for j in range(6):
@@ -217,7 +218,7 @@ def _source(t, p):
 
 @njit(cache=True, error_model="numpy")
 def kernel(x0, p, h, steps, every):
-    """Fixed step TR-BDF2. Rows: t, six unknowns, supply current, heat. Energies: supply, transistor, coils, bias, tube."""
+    """TR-BDF2, fixed step. Rows: t, unknowns, supply current, heat. Joules: supply, transistor, coils, bias, tube."""
     x = x0.copy()
     f, q, r, rhs = np.empty(6), np.empty(6), np.empty(6), np.empty(6)
     g, c, a = np.empty((6, 6)), np.empty((6, 6)), np.empty((6, 6))

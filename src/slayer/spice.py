@@ -16,7 +16,7 @@ def netlist(c: Circuit, time: float, step: float, out: str = "out.txt") -> str:
     k, q = c.coil, c.q
     lp = k.lp + c.lead
     couple = c.polarity * k.m / (lp * k.ls) ** 0.5
-    # resistance of the base, breakdown and the small leakage are outside the model of the transistor, so all of it is visible
+    # resistance of the base and both breakdowns stand outside the model of the transistor, so they are visible
     return f"""* slayer exciter
 VCC s 0 PWL(0 0 {c.ramp:.9g} {c.vcc:.9g})
 VP s p0 0
@@ -33,7 +33,7 @@ VS b l0 0
 RS l0 l1 {k.rs:.9g}
 LS l1 t {k.ls:.9g} IC=0
 K1 LP LS {couple:.9g}
-CT t 0 {k.c_top + c.c_tube:.9g} IC=0
+CT t 0 {k.c_top + c.c_extra:.9g} IC=0
 .model QN NPN(IS={q.is_} BF={q.bf} BR={q.br} VAF={q.vaf} IKF={q.ikf} CJE={q.cje} CJC={q.cjc} VJE={q.vj} VJC={q.vj}
 + MJE={q.mj} MJC={q.mj} TF={q.tf} TR={q.tr})
 .options reltol=1e-5 abstol=1e-10 vntol=1e-7 chgtol=1e-17 method=gear maxord=2 rshunt=1e12

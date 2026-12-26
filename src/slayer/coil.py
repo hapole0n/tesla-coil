@@ -87,7 +87,7 @@ class Coil:
     n1: int = 3
     primary_length: float = 0.010
     primary_gap: float = 0.0015
-    top: float = 0.0  # radius of a metal ball on top, 0 = as built
+    top: float = 0.0  # radius of a metal ball on top, 0 = as built. Only field.py uses it
     proximity: float = 3.0
     fill: float = 0.9  # copper diameter / pitch of the winding
 
@@ -122,8 +122,8 @@ class Coil:
 
     @property
     def c_top(self) -> float:
-        """Capacitance at the free end. A ball adds its own capacitance (the shading by the winding is left out)."""
-        return medhurst(self.d, self.length) + 4 * pi * EPS0 * self.top
+        """Capacitance at the free end of the winding alone."""
+        return medhurst(self.d, self.length)
 
     @property
     def f0(self) -> float:
