@@ -1,0 +1,22 @@
+name: CI
+on:
+  push:
+  pull_request:
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python: ["3.11", "3.13"]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ matrix.python }}
+          cache: pip
+      - run: sudo apt-get update -q && sudo apt-get install -yq ngspice
+      - run: pip install -e ".[test,plots]"
+      - run: ruff check .
+      - run: pytest -q
+      - run: slayer coil --turns 300 --supply 3
+      - run: slayer spice
